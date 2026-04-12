@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0",
+  "mcp_name": "UK OHS Compliance MCP",
+  "mcp_type": "domain_intelligence",
+  "coverage_date": "2026-04-12",
+  "database_version": "0.1.0",
+  "scope_statement": "UK occupational health and safety legislation, HSE guidance metadata, ISO management system standard metadata, and offshore safety applicability analysis",
+  "scope_exclusions": [
+    "Northern Ireland OHS variations",
+    "HSE SPC/TECH series offshore guidance notes",
+    "Full HSE ACOP/guidance text",
+    "Full ISO standard text",
+    "Construction (Design and Management) Regulations 2015",
+    "Electricity at Work Regulations 1989",
+    "HSE Enforcement Notices database"
+  ],
+  "sources": [
+    {
+      "id": "legislation_gov_uk",
+      "name": "legislation.gov.uk",
+      "authority": "The National Archives",
+      "url": "https://www.legislation.gov.uk/",
+      "version": "Current as of 2026-04-12",
+      "item_count": 12,
+      "expected_items": 12,
+      "measurement_unit": "instruments",
+      "item_type": "instrument",
+      "last_refresh": "2026-04-12",
+      "last_verified": "2026-04-12",
+      "verification_method": "manual_attestation",
+      "refresh_frequency": "manual",
+      "completeness": "partial",
+      "completeness_note": "12 curated instruments from the full UK OHS statute book. Covers HSWA 1974 and the most important statutory instruments."
+    },
+    {
+      "id": "hse_gov_uk",
+      "name": "Health and Safety Executive",
+      "authority": "HSE",
+      "url": "https://www.hse.gov.uk/",
+      "version": "Current publications",
+      "item_count": 5,
+      "expected_items": 5,
+      "measurement_unit": "publications",
+      "item_type": "guidance",
+      "last_refresh": "2026-04-12",
+      "last_verified": "2026-04-12",
+      "verification_method": "manual_attestation",
+      "refresh_frequency": "manual",
+      "completeness": "partial",
+      "completeness_note": "5 ACOP/guidance metadata stubs. HSE publishes hundreds of guidance documents; only the most relevant are referenced."
+    },
+    {
+      "id": "iso_org",
+      "name": "International Organization for Standardization",
+      "authority": "ISO",
+      "url": "https://www.iso.org/",
+      "version": "ISO 45001:2018, ISO 45003:2021",
+      "item_count": 2,
+      "expected_items": 2,
+      "measurement_unit": "standards",
+      "item_type": "standard",
+      "last_refresh": "2026-04-12",
+      "last_verified": "2026-04-12",
+      "verification_method": "manual_attestation",
+      "refresh_frequency": "manual",
+      "completeness": "partial",
+      "completeness_note": "2 ISO OHS management system standards. Metadata only (title, scope, catalogue URL). No ISO content reproduced."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "ni-ohs-variations",
+      "description": "Northern Ireland OHS variations",
+      "reason": "NI has separate statutory instruments for some OHS topics",
+      "impact": "medium",
+      "planned": false,
+      "target_version": null
+    },
+    {
+      "id": "hse-spc-tech-series",
+      "description": "HSE SPC/TECH series offshore guidance notes",
+      "reason": "Not yet ingested",
+      "impact": "medium",
+      "planned": true,
+      "target_version": "0.2"
+    },
+    {
+      "id": "full-hse-text",
+      "description": "Full HSE ACOP and guidance text",
+      "reason": "Lengthy publications stored as metadata stubs only",
+      "impact": "high",
+      "planned": true,
+      "target_version": "0.2"
+    },
+    {
+      "id": "full-iso-text",
+      "description": "Full ISO standard text",
+      "reason": "ISO standards are copyrighted",
+      "impact": "low",
+      "planned": false,
+      "target_version": null
+    },
+    {
+      "id": "cdm-2015",
+      "description": "Construction (Design and Management) Regulations 2015",
+      "reason": "Construction-specific, not yet in seed data",
+      "impact": "medium",
+      "planned": true,
+      "target_version": "0.2"
+    },
+    {
+      "id": "electricity-at-work-1989",
+      "description": "Electricity at Work Regulations 1989",
+      "reason": "Electrical safety not yet in seed data",
+      "impact": "medium",
+      "planned": true,
+      "target_version": "0.2"
+    }
+  ],
+  "tools": [
+    {
+      "name": "about",
+      "category": "meta",
+      "description": "Server identity, capabilities, and coverage summary",
+      "data_sources": ["legislation_gov_uk", "hse_gov_uk", "iso_org"],
+      "verified": true
+    },
+    {
+      "name": "list_sources",
+      "category": "meta",
+      "description": "All data sources with freshness, authority, and license info",
+      "data_sources": ["legislation_gov_uk", "hse_gov_uk", "iso_org"],
+      "verified": true
+    },
+    {
+      "name": "check_data_freshness",
+      "category": "meta",
+      "description": "Per-source data age and staleness status",
+      "data_sources": ["legislation_gov_uk", "hse_gov_uk", "iso_org"],
+      "verified": true
+    },
+    {
+      "name": "get_regulation_guide",
+      "category": "meta",
+      "description": "Structured usage guide for this MCP",
+      "data_sources": [],
+      "verified": true
+    },
+    {
+      "name": "search_ohs",
+      "category": "search",
+      "description": "Full-text search across OHS instruments",
+      "data_sources": ["legislation_gov_uk", "hse_gov_uk", "iso_org"],
+      "item_count": 44,
+      "verified": true
+    },
+    {
+      "name": "get_ohs_instrument",
+      "category": "lookup",
+      "description": "Retrieve a single instrument with all sections",
+      "data_sources": ["legislation_gov_uk", "hse_gov_uk", "iso_org"],
+      "item_count": 19,
+      "verified": true
+    },
+    {
+      "name": "list_duties",
+      "category": "search",
+      "description": "List instruments by duty holder role",
+      "data_sources": ["legislation_gov_uk"],
+      "verified": true
+    },
+    {
+      "name": "list_hazard_controls",
+      "category": "search",
+      "description": "List instruments by hazard type",
+      "data_sources": ["legislation_gov_uk"],
+      "verified": true
+    },
+    {
+      "name": "get_hse_guidance",
+      "category": "lookup",
+      "description": "Retrieve HSE ACOP/guidance by ID",
+      "data_sources": ["hse_gov_uk"],
+      "item_count": 5,
+      "verified": true
+    },
+    {
+      "name": "get_eu_basis",
+      "category": "lookup",
+      "description": "EU directive basis for a UK instrument",
+      "data_sources": ["legislation_gov_uk"],
+      "item_count": 6,
+      "verified": true
+    },
+    {
+      "name": "check_offshore_applicability",
+      "category": "analysis",
+      "description": "Offshore project applicability assessment",
+      "data_sources": ["legislation_gov_uk"],
+      "verified": true
+    }
+  ],
+  "summary": {
+    "total_tools": 11,
+    "total_sources": 3,
+    "total_items": 19,
+    "total_sections": 44,
+    "eu_basis_mappings": 6,
+    "db_size_mb": 0.1,
+    "known_gaps": 6,
+    "gaps_planned": 4
+  }
+}

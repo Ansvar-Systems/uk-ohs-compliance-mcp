@@ -1,0 +1,61 @@
+schema_version: "1.0"
+mcp_name: "UK OHS Compliance MCP"
+category: "domain_intelligence"
+
+sources:
+  - name: "legislation.gov.uk"
+    authority: "The National Archives"
+    official_url: "https://www.legislation.gov.uk/"
+    api_url: null
+    retrieval_method: "SEED_DATA"
+    format: "HTML"
+    authentication: "none"
+    update_frequency: "manual"
+    license:
+      type: "Open Government Licence v3.0"
+      url: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+      summary: "Free to copy, publish, distribute, and adapt with attribution"
+    coverage:
+      scope: "HSWA 1974 + 11 major statutory instruments covering workplace safety, equipment, hazardous substances, work at height, confined spaces, noise, diving, offshore safety case, and manual handling"
+      version: "Current as of 2026-04-12"
+      item_count: "12 instruments, 44 sections"
+    languages:
+      - "en"
+
+  - name: "Health and Safety Executive"
+    authority: "HSE"
+    official_url: "https://www.hse.gov.uk/"
+    api_url: null
+    retrieval_method: "SEED_DATA"
+    format: "HTML"
+    authentication: "none"
+    update_frequency: "manual"
+    license:
+      type: "Open Government Licence v3.0"
+      url: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+      summary: "Crown Copyright material used under OGL v3.0"
+    coverage:
+      scope: "Approved Codes of Practice (L-series) and HSG guidance for lifting equipment, legionella, and health and safety management. Metadata stubs only."
+      version: "Current publications"
+      item_count: "5 ACOP/guidance metadata stubs"
+    languages:
+      - "en"
+
+  - name: "International Organization for Standardization"
+    authority: "ISO"
+    official_url: "https://www.iso.org/"
+    api_url: null
+    retrieval_method: "SEED_DATA"
+    format: "N/A"
+    authentication: "none"
+    update_frequency: "manual"
+    license:
+      type: "Metadata reference only"
+      url: "https://www.iso.org/home.html"
+      summary: "No ISO content reproduced. Title, scope, and catalogue URL only."
+    coverage:
+      scope: "ISO 45001:2018 (OHS management systems), ISO 45003:2021 (psychological health and safety). Metadata stubs only."
+      version: "ISO 45001:2018, ISO 45003:2021"
+      item_count: "2 standard metadata stubs"
+    languages:
+      - "en"

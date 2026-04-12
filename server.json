@@ -1,0 +1,10 @@
+{
+  "name": "uk-ohs-compliance-mcp",
+  "display_name": "UK OHS Compliance MCP",
+  "description": "UK occupational health and safety legislation, regulations, HSE guidance, and offshore safety requirements",
+  "version": "0.1.0",
+  "transport": ["streamable-http"],
+  "homepage": "https://ansvar.eu/mcp",
+  "repository": "https://github.com/Ansvar-Systems/uk-ohs-compliance-mcp",
+  "license": "Apache-2.0"
+}

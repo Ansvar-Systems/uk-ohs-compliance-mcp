@@ -1,0 +1,86 @@
+name: Check Data Freshness
+
+on:
+  schedule:
+    - cron: '0 6 * * *'  # Daily at 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  freshness-check:
+    name: Check Data Freshness
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Start server
+        run: |
+          node dist/http-server.js &
+          SERVER_PID=$!
+          echo "SERVER_PID=$SERVER_PID" >> "$GITHUB_ENV"
+          sleep 3
+
+      - name: Call check_data_freshness
+        run: |
+          RESPONSE=$(curl -s -X POST http://localhost:3000/mcp \
+            -H "Content-Type: application/json" \
+            -d '{
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "initialize",
+              "params": {
+                "protocolVersion": "2025-03-26",
+                "capabilities": {},
+                "clientInfo": { "name": "freshness-check", "version": "1.0.0" }
+              }
+            }')
+          echo "Initialize response: $RESPONSE"
+
+          SESSION_ID=$(echo "$RESPONSE" | grep -o '"mcp-session-id":"[^"]*"' | head -1 | cut -d'"' -f4)
+          if [ -z "$SESSION_ID" ]; then
+            SESSION_ID=$(echo "$RESPONSE" | sed -n 's/.*mcp-session-id: \([a-f0-9-]*\).*/\1/p')
+          fi
+
+          TOOL_RESPONSE=$(curl -s -X POST http://localhost:3000/mcp \
+            -H "Content-Type: application/json" \
+            -H "mcp-session-id: $SESSION_ID" \
+            -d '{
+              "jsonrpc": "2.0",
+              "id": 2,
+              "method": "tools/call",
+              "params": {
+                "name": "check_data_freshness",
+                "arguments": {}
+              }
+            }')
+          echo "Freshness response: $TOOL_RESPONSE"
+
+          STALENESS=$(echo "$TOOL_RESPONSE" | grep -o '"staleness":"[^"]*"' | head -1 | cut -d'"' -f4)
+          echo "Database staleness: $STALENESS"
+
+          if [ "$STALENESS" = "stale" ]; then
+            echo "::error::Database is stale. Data needs to be refreshed."
+            exit 1
+          fi
+
+          echo "Freshness check passed: $STALENESS"
+
+      - name: Stop server
+        if: always()
+        run: |
+          if [ -n "$SERVER_PID" ]; then
+            kill "$SERVER_PID" 2>/dev/null || true
+          fi
