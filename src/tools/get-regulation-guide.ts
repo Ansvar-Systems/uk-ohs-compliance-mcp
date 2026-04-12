@@ -8,7 +8,7 @@ import { buildMeta } from '../meta.js';
 
 export function handleGetRegulationGuide(db: DB, version: string) {
   return {
-    mcp_id: 'british-ohs-compliance',
+    mcp_id: 'uk-ohs-compliance',
     version,
     schema_version: '1.0',
     guide: [

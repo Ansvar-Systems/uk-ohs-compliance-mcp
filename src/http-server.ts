@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * HTTP entry point for British OHS Compliance MCP Server.
+ * HTTP entry point for UK OHS Compliance MCP Server.
  *
  * Endpoints:
  *   GET  /health  -> { status, server, version, uptime_seconds }

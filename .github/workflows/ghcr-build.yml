@@ -29,7 +29,7 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: british-ohs-compliance-mcp
+  IMAGE_NAME: uk-ohs-compliance-mcp
 
 permissions:
   contents: read

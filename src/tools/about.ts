@@ -27,8 +27,8 @@ export function handleAbout(db: DB, context: AboutContext) {
   ).c;
 
   return {
-    mcp_id: 'british-ohs-compliance',
-    name: 'British OHS Compliance MCP',
+    mcp_id: 'uk-ohs-compliance',
+    name: 'UK OHS Compliance MCP',
     version: context.version,
     description:
       'UK occupational health and safety legislation, regulations, HSE guidance, and offshore safety requirements. Covers HSWA 1974, major statutory instruments, HSE ACOPs, and ISO management system standards.',

@@ -25,7 +25,7 @@ const TOOLS = [
   {
     name: 'about',
     description:
-      'Returns server identity, capabilities, coverage summary, and available tools for the British OHS Compliance MCP.',
+      'Returns server identity, capabilities, coverage summary, and available tools for the UK OHS Compliance MCP.',
     inputSchema: {
       type: 'object' as const,
       properties: {},

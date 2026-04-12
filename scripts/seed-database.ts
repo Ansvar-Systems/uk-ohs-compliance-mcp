@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * Seed database for british-ohs-compliance-mcp.
+ * Seed database for uk-ohs-compliance-mcp.
  *
  * Creates data/database.db with UK OHS instruments, sections, scopes,
  * duty holders, hazard types, and EU basis mappings.

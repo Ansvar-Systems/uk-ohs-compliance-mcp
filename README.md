@@ -1,4 +1,4 @@
-# British OHS Compliance MCP
+# UK OHS Compliance MCP
 
 UK occupational health and safety compliance MCP server providing statutes, regulations, HSE guidance, and offshore safety requirements.
 
@@ -37,6 +37,6 @@ npm run dev     # Starts on port 3000
 ## Docker
 
 ```bash
-docker build -t british-ohs-compliance-mcp .
-docker run -p 3000:3000 british-ohs-compliance-mcp
+docker build -t uk-ohs-compliance-mcp .
+docker run -p 3000:3000 uk-ohs-compliance-mcp
 ```

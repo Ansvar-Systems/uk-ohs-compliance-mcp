@@ -1,5 +1,5 @@
 /**
- * Database connection and query helpers for british-ohs-compliance-mcp.
+ * Database connection and query helpers for uk-ohs-compliance-mcp.
  *
  * Uses better-sqlite3 for synchronous, read-only access to the
  * pre-built SQLite database.
